@@ -1,0 +1,140 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: var(--bg);
+  --color-foreground: var(--text-high);
+  
+  --color-card: var(--card-bg);
+  --color-border-light: var(--border);
+  
+  --color-text-pure: var(--text-pure);
+  --color-text-high: var(--text-high);
+  --color-text-medium: var(--text-medium);
+  --color-text-low: var(--text-low);
+  
+  --color-accent: var(--accent);
+  --color-accent-glow: var(--accent-glow);
+  --color-accent-light: var(--accent-light);
+
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+}
+
+:root {
+  /* Pure White Theme */
+  --bg: #ffffff;
+  --card-bg: #ffffff;
+  --border: #e5e7eb; /* gray-200 */
+  
+  --text-pure: #000000;
+  --text-high: #111827; /* gray-900 */
+  --text-medium: #4b5563; /* gray-600 */
+  --text-low: #9ca3af; /* gray-400 */
+  
+  --accent: #4f46e5; /* indigo-600 */
+  --accent-glow: rgba(79, 70, 229, 0.08);
+  --accent-light: #6366f1; /* indigo-500 */
+}
+
+/* Removed dark mode override to enforce clean white theme everywhere */
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 100px;
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, var(--accent) 30%, var(--accent-light) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.glass-panel {
+  background-color: var(--color-card);
+  border: 1px solid var(--color-border-light);
+  /* Added base transition for hover effects globally */
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Base custom classes to match the vanilla CSS */
+.nav-link {
+  position: relative;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: -4px;
+  left: 0;
+  background-color: var(--accent);
+  transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+  width: 100%;
+}
+
+/* CSS blob animations — GPU composited, no JS needed */
+.blob {
+  position: absolute;
+  border-radius: 9999px;
+  will-change: transform;
+  filter: blur(80px);
+}
+
+.blob-1 {
+  width: 500px;
+  height: 500px;
+  background: rgba(99, 102, 241, 0.18);
+  top: -100px;
+  right: -100px;
+  animation: blob-drift-1 20s ease-in-out infinite alternate;
+}
+
+.blob-2 {
+  width: 600px;
+  height: 600px;
+  background: rgba(16, 185, 129, 0.12);
+  bottom: 20%;
+  left: -200px;
+  animation: blob-drift-2 25s ease-in-out infinite alternate;
+}
+
+.blob-3 {
+  width: 400px;
+  height: 400px;
+  background: rgba(236, 72, 153, 0.12);
+  top: 40%;
+  right: 10%;
+  animation: blob-drift-3 22s ease-in-out infinite alternate;
+}
+
+@keyframes blob-drift-1 {
+  0%   { transform: translate(0, 0) scale(1); }
+  50%  { transform: translate(50px, -50px) scale(1.1); }
+  100% { transform: translate(-30px, 50px) scale(0.95); }
+}
+
+@keyframes blob-drift-2 {
+  0%   { transform: translate(0, 0) scale(1); }
+  50%  { transform: translate(-40px, 40px) scale(1.05); }
+  100% { transform: translate(20px, -40px) scale(0.95); }
+}
+
+@keyframes blob-drift-3 {
+  0%   { transform: translate(0, 0) scale(1); }
+  50%  { transform: translate(30px, -30px) scale(1.15); }
+  100% { transform: translate(-10px, 30px) scale(0.9); }
+}
