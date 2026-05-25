@@ -9,22 +9,47 @@ export default function Navbar() {
   const [activeSection, setActiveSection] = useState('hero');
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 40);
-      
+    let sectionData: { id: string; top: number }[] = [];
+    
+    const updateSectionData = () => {
       const sections = document.querySelectorAll('section');
-      let current = '';
-      sections.forEach((section) => {
-        const sectionTop = section.offsetTop;
-        if (window.scrollY >= sectionTop - 150) {
-          current = section.getAttribute('id') || '';
-        }
-      });
-      if (current) setActiveSection(current);
+      sectionData = Array.from(sections).map(sec => ({
+        id: sec.getAttribute('id') || '',
+        top: sec.offsetTop
+      }));
+    };
+    
+    // Calculate offsets on mount and resize
+    updateSectionData();
+    window.addEventListener('resize', updateSectionData);
+
+    let ticking = false;
+    const handleScroll = () => {
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          setIsScrolled(window.scrollY > 40);
+          
+          let current = '';
+          const scrollY = window.scrollY;
+          sectionData.forEach((section) => {
+            if (scrollY >= section.top - 150) {
+              current = section.id;
+            }
+          });
+          if (current) setActiveSection(current);
+          
+          ticking = false;
+        });
+        ticking = true;
+      }
     };
 
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('resize', updateSectionData);
+    };
   }, []);
 
   const navLinks = [
@@ -39,7 +64,7 @@ export default function Navbar() {
     <nav className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${
       isScrolled ? 'py-4 bg-gray-900 shadow-xl border-b border-gray-800' : 'py-6 bg-gray-900'
     }`}>
-      <div className="max-w-7xl mx-auto px-8 flex items-center justify-between">
+      <div className="max-w-7xl mx-auto px-4 md:px-8 flex items-center justify-between">
         <Link href="#hero" className="font-bold text-xl text-white tracking-tight">
           Krishna.Tech<span className="text-[var(--color-accent-light)]">.</span>
         </Link>

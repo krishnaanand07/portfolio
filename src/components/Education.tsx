@@ -3,9 +3,9 @@ import { m } from 'framer-motion';
 
 export default function Education() {
   return (
-    <section id="education" className="py-32 relative z-10">
-      <div className="max-w-7xl mx-auto px-8">
-        <div className="grid md:grid-cols-2 gap-16">
+    <section id="education" className="py-20 md:py-32 relative z-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-8">
+        <div className="grid md:grid-cols-2 gap-10 md:gap-16">
           
           {/* Education Timeline */}
           <div>
@@ -25,7 +25,7 @@ export default function Education() {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true, margin: "-100px" }}
               transition={{ duration: 0.6, delay: 0.2 }}
-              className="glass-panel bg-white p-8 rounded-2xl relative overflow-hidden group hover:border-[var(--color-accent)] hover:-translate-y-2 hover:shadow-[0_20px_40px_rgba(79,70,229,0.15)] transition-all duration-300"
+              className="glass-panel bg-white p-6 sm:p-8 rounded-2xl relative overflow-hidden group hover:border-[var(--color-accent)] hover:-translate-y-2 hover:shadow-[0_20px_40px_rgba(79,70,229,0.15)] transition-all duration-300"
             >
               <div className="absolute top-0 left-0 w-1 h-full bg-gradient-to-b from-[var(--color-accent)] to-emerald-400 group-hover:w-2 transition-all duration-300" />
               <div className="mb-4">
@@ -62,7 +62,7 @@ export default function Education() {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true, margin: "-100px" }}
               transition={{ duration: 0.6, delay: 0.3 }}
-              className="glass-panel bg-white p-8 rounded-2xl relative overflow-hidden group hover:border-[var(--color-accent)] hover:-translate-y-2 hover:shadow-[0_20px_40px_rgba(79,70,229,0.15)] transition-all duration-300"
+              className="glass-panel bg-white p-6 sm:p-8 rounded-2xl relative overflow-hidden group hover:border-[var(--color-accent)] hover:-translate-y-2 hover:shadow-[0_20px_40px_rgba(79,70,229,0.15)] transition-all duration-300"
             >
               <div className="absolute top-0 right-0 w-1 h-full bg-gradient-to-b from-pink-500 to-[var(--color-accent)] group-hover:w-2 transition-all duration-300" />
               <div className="mb-4">

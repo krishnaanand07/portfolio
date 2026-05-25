@@ -2,7 +2,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { Mail, ArrowRight } from 'lucide-react';
 import { FaGithub, FaLinkedinIn } from 'react-icons/fa';
-import { m } from 'framer-motion';
 
 const phrases = [
   'Machine Learning.',
@@ -59,19 +58,14 @@ export default function Hero() {
   }, []);
 
   return (
-    <section id="hero" className="min-h-screen grid md:grid-cols-[1.1fr_0.9fr] gap-20 items-center relative z-10 max-w-7xl mx-auto px-8 pt-36 pb-20">
-      <m.div 
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6 }}
-        className="max-w-[620px]"
-      >
+    <section id="hero" className="min-h-screen grid md:grid-cols-[1.1fr_0.9fr] gap-12 md:gap-20 items-center relative z-10 max-w-7xl mx-auto px-4 md:px-8 pt-28 md:pt-36 pb-16 md:pb-20">
+      <div className="max-w-[620px] animate-fade-in-up">
         <div className="inline-flex items-center gap-2 text-sm font-medium text-[var(--color-text-high)] py-1.5 px-3.5 bg-black/5 dark:bg-white/5 border border-[var(--color-border-light)] rounded-full mb-8 hover:scale-105 transition-transform cursor-default">
           <span className="w-1.5 h-1.5 bg-emerald-500 rounded-full shadow-[0_0_10px_#10b981]" />
           Available for Data Science Internships
         </div>
         
-        <h1 className="text-5xl md:text-6xl lg:text-[4rem] font-extrabold leading-[1.1] tracking-tight mb-5 text-[var(--color-text-pure)]">
+        <h1 className="text-4xl md:text-6xl lg:text-[4rem] font-extrabold leading-[1.1] tracking-tight mb-5 text-[var(--color-text-pure)]">
           Krishna Anand <br />
           <span className="gradient-text">Chauhan</span>
         </h1>
@@ -106,14 +100,9 @@ export default function Hero() {
             <Mail size={20} />
           </a>
         </div>
-      </m.div>
+      </div>
 
-      <m.div 
-        initial={{ opacity: 0, scale: 0.95 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 0.8, delay: 0.2 }}
-        className="hidden md:block w-full"
-      >
+      <div className="hidden md:block w-full animate-fade-in-scale">
         <div className="bg-[#0f172a] border border-black/10 rounded-xl overflow-hidden font-mono shadow-2xl transition-transform duration-500 hover:-translate-y-2 hover:shadow-[0_30px_60px_-12px_rgba(0,0,0,0.3)]">
           <div className="flex items-center px-5 py-4 bg-[#1e293b] border-b border-white/5">
             <div className="flex gap-2">

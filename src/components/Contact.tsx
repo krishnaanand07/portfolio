@@ -30,27 +30,27 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="py-32 relative z-10">
-      <div className="max-w-6xl mx-auto px-8">
+    <section id="contact" className="py-20 md:py-32 relative z-10">
+      <div className="max-w-6xl mx-auto px-4 sm:px-8">
         <m.div 
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.7 }}
-          className="glass-panel bg-white p-10 md:p-16 rounded-3xl shadow-2xl relative overflow-hidden"
+          className="glass-panel bg-white p-6 sm:p-10 md:p-16 rounded-3xl shadow-2xl relative overflow-hidden"
         >
           {/* Decorative glow inside card */}
           <div className="absolute top-0 left-1/2 -translate-x-1/2 w-3/4 h-32 bg-[var(--color-accent-glow)] blur-[60px] rounded-full pointer-events-none" />
 
           <div className="text-center mb-16 relative z-10">
             <span className="font-mono text-[var(--color-accent-light)] text-sm block mb-4">06. Next Step</span>
-            <h2 className="text-3xl md:text-5xl font-bold tracking-tight mb-6">Let's build something insightful</h2>
+            <h2 className="text-2xl sm:text-3xl md:text-5xl font-bold tracking-tight mb-6">Let's build something insightful</h2>
             <p className="text-[var(--color-text-medium)] text-lg max-w-2xl mx-auto">
               I am looking for internship roles. If you have an open position, an exciting dataset to work on, or just want to say hi, my inbox is open.
             </p>
           </div>
 
-          <div className="grid lg:grid-cols-[1fr_1.5fr] gap-16 relative z-10">
+          <div className="grid lg:grid-cols-[1fr_1.5fr] gap-10 lg:gap-16 relative z-10">
             {/* Contact Info Sidebar */}
             <div className="flex flex-col justify-between gap-12">
               <div className="flex flex-col gap-8">
@@ -94,10 +94,10 @@ export default function Contact() {
               </div>
 
               <div className="flex gap-4">
-                <a href="https://github.com/krishnaanand07" target="_blank" rel="noreferrer" className="flex items-center justify-center w-12 h-12 rounded-lg bg-black/5 border border-[var(--color-border-light)] text-[var(--color-text-medium)] hover:bg-[var(--color-accent)] hover:text-white hover:border-[var(--color-accent)] hover:-translate-y-1 hover:scale-110 transition-all duration-300 shadow-sm hover:shadow-md">
+                <a href="https://github.com/krishnaanand07" target="_blank" rel="noreferrer" aria-label="GitHub Profile" className="flex items-center justify-center w-12 h-12 rounded-lg bg-black/5 border border-[var(--color-border-light)] text-[var(--color-text-medium)] hover:bg-[var(--color-accent)] hover:text-white hover:border-[var(--color-accent)] hover:-translate-y-1 hover:scale-110 transition-all duration-300 shadow-sm hover:shadow-md">
                   <FaGithub size={22} />
                 </a>
-                <a href="https://linkedin.com/in/krishna-anand-chauhan-01a02828a" target="_blank" rel="noreferrer" className="flex items-center justify-center w-12 h-12 rounded-lg bg-black/5 border border-[var(--color-border-light)] text-[var(--color-text-medium)] hover:bg-[var(--color-accent)] hover:text-white hover:border-[var(--color-accent)] hover:-translate-y-1 hover:scale-110 transition-all duration-300 shadow-sm hover:shadow-md">
+                <a href="https://linkedin.com/in/krishna-anand-chauhan-01a02828a" target="_blank" rel="noreferrer" aria-label="LinkedIn Profile" className="flex items-center justify-center w-12 h-12 rounded-lg bg-black/5 border border-[var(--color-border-light)] text-[var(--color-text-medium)] hover:bg-[var(--color-accent)] hover:text-white hover:border-[var(--color-accent)] hover:-translate-y-1 hover:scale-110 transition-all duration-300 shadow-sm hover:shadow-md">
                   <FaLinkedinIn size={22} />
                 </a>
               </div>

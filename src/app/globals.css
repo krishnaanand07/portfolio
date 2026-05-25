@@ -28,8 +28,8 @@
   
   --text-pure: #000000;
   --text-high: #111827; /* gray-900 */
-  --text-medium: #4b5563; /* gray-600 */
-  --text-low: #9ca3af; /* gray-400 */
+  --text-medium: #374151; /* gray-700 */
+  --text-low: #6b7280; /* gray-500 */
   
   --accent: #4f46e5; /* indigo-600 */
   --accent-glow: rgba(79, 70, 229, 0.08);
@@ -119,6 +119,25 @@ html {
   top: 40%;
   right: 10%;
   animation: blob-drift-3 22s ease-in-out infinite alternate;
+}
+
+@keyframes fade-in-up {
+  0% { opacity: 0; transform: translateY(20px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.6s ease-out forwards;
+}
+
+@keyframes fade-in-scale {
+  0% { opacity: 0; transform: scale(0.95); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+.animate-fade-in-scale {
+  animation: fade-in-scale 0.8s ease-out 0.2s forwards;
+  opacity: 0; /* Ensure it starts hidden before animation delay finishes */
 }
 
 @keyframes blob-drift-1 {

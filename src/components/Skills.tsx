@@ -26,8 +26,8 @@ const skillsData = [
 
 export default function Skills() {
   return (
-    <section id="skills" className="py-32 relative z-10">
-      <div className="max-w-7xl mx-auto px-8">
+    <section id="skills" className="py-20 md:py-32 relative z-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-8">
         <m.div 
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -47,7 +47,7 @@ export default function Skills() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-100px" }}
               transition={{ duration: 0.5, delay: idx * 0.1 }}
-              className="glass-panel bg-white rounded-2xl p-8 flex flex-col gap-6 hover:border-[var(--color-accent)] hover:-translate-y-2 hover:shadow-[0_20px_40px_rgba(79,70,229,0.15)] transition-all duration-300"
+              className="glass-panel bg-white rounded-2xl p-6 sm:p-8 flex flex-col gap-6 hover:border-[var(--color-accent)] hover:-translate-y-2 hover:shadow-[0_20px_40px_rgba(79,70,229,0.15)] transition-all duration-300"
             >
               <div className="flex flex-col gap-3">
                 <span className="font-mono text-[var(--color-text-low)] text-sm">{category.num}</span>

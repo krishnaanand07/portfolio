@@ -3,8 +3,8 @@ import { m } from 'framer-motion';
 
 export default function About() {
   return (
-    <section id="about" className="py-32 relative z-10">
-      <div className="max-w-7xl mx-auto px-8">
+    <section id="about" className="py-20 md:py-32 relative z-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-8">
         <m.div 
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -22,7 +22,7 @@ export default function About() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.6, delay: 0.1 }}
-            className="md:col-start-1 md:col-end-2 md:row-start-1 md:row-end-3 glass-panel rounded-2xl p-10 flex flex-col justify-center hover:border-[var(--color-accent)] hover:-translate-y-2 hover:shadow-[0_20px_40px_rgba(79,70,229,0.15)] transition-all duration-300 bg-white"
+            className="md:col-start-1 md:col-end-2 md:row-start-1 md:row-end-3 glass-panel rounded-2xl p-6 sm:p-10 flex flex-col justify-center hover:border-[var(--color-accent)] hover:-translate-y-2 hover:shadow-[0_20px_40px_rgba(79,70,229,0.15)] transition-all duration-300 bg-white"
           >
             <h3 className="text-2xl font-semibold mb-5">Summary</h3>
             <p className="text-[var(--color-text-medium)] text-base mb-4">
@@ -38,7 +38,7 @@ export default function About() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="glass-panel rounded-2xl p-8 flex flex-col items-center justify-center text-center group hover:border-[var(--color-accent)] hover:-translate-y-2 hover:shadow-[0_20px_40px_rgba(79,70,229,0.15)] transition-all duration-300 bg-white"
+            className="glass-panel rounded-2xl p-6 sm:p-8 flex flex-col items-center justify-center text-center group hover:border-[var(--color-accent)] hover:-translate-y-2 hover:shadow-[0_20px_40px_rgba(79,70,229,0.15)] transition-all duration-300 bg-white"
           >
             <span className="font-mono text-5xl font-extrabold text-[var(--color-text-pure)] mb-2 group-hover:scale-110 group-hover:-rotate-2 group-hover:text-[var(--color-accent)] transition-all duration-400">8.37</span>
             <span className="text-sm text-[var(--color-text-low)]">CGPA score at Anurag University</span>
@@ -49,7 +49,7 @@ export default function About() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.6, delay: 0.3 }}
-            className="glass-panel rounded-2xl p-8 flex flex-col items-center justify-center text-center group hover:border-[var(--color-accent)] hover:-translate-y-2 hover:shadow-[0_20px_40px_rgba(79,70,229,0.15)] transition-all duration-300 bg-white"
+            className="glass-panel rounded-2xl p-6 sm:p-8 flex flex-col items-center justify-center text-center group hover:border-[var(--color-accent)] hover:-translate-y-2 hover:shadow-[0_20px_40px_rgba(79,70,229,0.15)] transition-all duration-300 bg-white"
           >
             <span className="font-mono text-5xl font-extrabold text-[var(--color-text-pure)] mb-2 group-hover:scale-110 group-hover:-rotate-2 group-hover:text-[var(--color-accent)] transition-all duration-400">02+</span>
             <span className="text-sm text-[var(--color-text-low)]">Production-ready ML applications</span>
@@ -60,7 +60,7 @@ export default function About() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.6, delay: 0.4 }}
-            className="md:col-start-1 md:col-span-2 glass-panel rounded-2xl p-10 bg-[radial-gradient(circle_at_top_right,var(--color-accent-glow)_0%,transparent_100%)] hover:border-[var(--color-accent)] hover:-translate-y-2 hover:shadow-[0_20px_40px_rgba(79,70,229,0.15)] transition-all duration-300 bg-white"
+            className="md:col-start-1 md:col-span-2 glass-panel rounded-2xl p-6 sm:p-10 bg-[radial-gradient(circle_at_top_right,var(--color-accent-glow)_0%,transparent_100%)] hover:border-[var(--color-accent)] hover:-translate-y-2 hover:shadow-[0_20px_40px_rgba(79,70,229,0.15)] transition-all duration-300 bg-white"
           >
             <h3 className="text-xl font-semibold mb-4">Goals</h3>
             <ul className="text-[var(--color-text-medium)] text-sm grid sm:grid-cols-2 gap-y-2 gap-x-8 list-disc pl-4">
